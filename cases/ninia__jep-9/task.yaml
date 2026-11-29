@@ -1,0 +1,18 @@
+{
+  "instance_id": "ninia__jep-9",
+  "repo": "ninia/jep",
+  "base_commit": "bbf96b5cbb83fe9e4edef71d410d29460084d5fc",
+  "version": "clb-v1-pilot",
+  "split": "test",
+  "datasets": [
+    "Alex-cpu0814/SWE-bench_CLB"
+  ],
+  "cohort": "java_upstream11",
+  "image": "yutu0814/sweb.eval.x86_64.ninia_1776_jep-clb-100:latest",
+  "log_parser": "parse_log_django",
+  "eval_type": "pass_and_fail",
+  "previous_instance_id": "ninia__jep-clb-100",
+  "upstream_url": "https://github.com/ninia/jep/pull/9",
+  "pull_number": 9,
+  "rebuilt_image": "yutu0814/sweb.eval.x86_64.ninia_1776_jep-9:latest"
+}
