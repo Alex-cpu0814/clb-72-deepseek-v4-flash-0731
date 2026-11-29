@@ -1,87 +1,103 @@
-diff --git a/benchmark-tests/org/newsclub/net/unix/NoexecProbe.java b/benchmark-tests/org/newsclub/net/unix/NoexecProbe.java
+diff --git a/junixsocket-common/src/test/java/org/newsclub/net/unix/NativeLibraryLoaderTest.java b/junixsocket-common/src/test/java/org/newsclub/net/unix/NativeLibraryLoaderTest.java
 new file mode 100644
+index 0000000..0000000
 --- /dev/null
-+++ b/benchmark-tests/org/newsclub/net/unix/NoexecProbe.java
-@@ -0,0 +1,82 @@
++++ b/junixsocket-common/src/test/java/org/newsclub/net/unix/NativeLibraryLoaderTest.java
+@@ -0,0 +1,97 @@
++/*
++ * junixsocket
++ *
++ * Copyright 2009-2023 Christian Kohlschütter
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
 +package org.newsclub.net.unix;
 +
-+import java.io.DataInputStream;
-+import java.io.DataOutputStream;
++import static org.junit.jupiter.api.Assertions.assertThrows;
++import static org.junit.jupiter.api.Assumptions.assumeTrue;
++
 +import java.io.File;
-+import java.nio.charset.StandardCharsets;
++import java.io.IOException;
++import java.lang.reflect.Constructor;
++import java.lang.reflect.InvocationTargetException;
++import java.lang.reflect.Method;
++import java.net.URL;
 +import java.nio.file.Files;
 +import java.nio.file.Path;
-+import java.nio.file.Paths;
-+import java.util.LinkedHashSet;
-+import java.util.Set;
++import java.util.Locale;
 +
-+/** Uses the unchanged automatic loader and real AF_UNIX sockets. */
-+public final class NoexecProbe {
-+  public static void main(String[] args) throws Exception {
-+    System.out.println("JAVA=" + System.getProperty("java.version"));
-+    System.out.println("LOADER_ORIGIN=" + NativeLibraryLoader.class.getProtectionDomain()
-+        .getCodeSource().getLocation());
-+    for (String directory : new String[] {System.getProperty("java.io.tmpdir"), System.getProperty("user.home"), System.getProperty("user.dir")}) {
-+      Path test = Files.createTempFile(Paths.get(directory), "writable-", ".txt");
++import org.junit.jupiter.api.Test;
++
++public class NativeLibraryLoaderTest {
++  @Test
++  public void testFallbackWhenUnsatisfiedLinkErrorMessageDoesNotContainPerm() throws Throwable {
++    assumeTrue(System.getProperty("os.name").startsWith("Linux"),
++        "This test exercises Linux native-library loading");
++
++    File tempDir = NativeLibraryLoader.tempDir();
++    assumeTrue(tempDir == null || (tempDir.isDirectory() && tempDir.canWrite()),
++        "The configured native-library temporary directory must be writable");
++
++    File invalidLibrary = File.createTempFile("libtmp",
++        System.mapLibraryName("junixsocket-invalid"), tempDir);
++    try {
++      Files.write(invalidLibrary.toPath(), new byte[] {0, 1, 2, 3});
++
++      UnsatisfiedLinkError loadError = assertThrows(UnsatisfiedLinkError.class,
++          () -> System.load(invalidLibrary.getAbsolutePath()));
++      assumeTrue(loadError.getMessage() != null
++          && !loadError.getMessage().toLowerCase(Locale.ROOT).contains("perm"),
++          "The test requires an UnsatisfiedLinkError message that does not contain 'perm'");
++
++      Object candidate = newClasspathLibraryCandidate(invalidLibrary.toURI().toURL());
++
++      Path missingHome = Files.createTempDirectory(invalidLibrary.getParentFile().toPath(),
++          "junixsocket-missing-home");
++      Files.delete(missingHome);
++
++      String originalUserHome = System.getProperty("user.home");
 +      try {
-+        Files.write(test, new byte[] {1, 2, 3});
-+        if (Files.readAllBytes(test).length != 3) {
-+          throw new AssertionError("File I/O control failed");
-+        }
++        System.setProperty("user.home", missingHome.toString());
++        assertThrows(IOException.class, () -> invokeLoad(candidate));
 +      } finally {
-+        Files.delete(test);
-+      }
-+      System.out.println("WRITABLE=" + directory);
-+    }
-+    for (String line : Files.readAllLines(Paths.get("/proc/self/mountinfo"), StandardCharsets.UTF_8)) {
-+      String[] columns = line.split(" ");
-+      if (columns.length > 5 && (columns[4].equals("/case-noexec") || columns[4].equals("/case-exec"))) {
-+        System.out.println("MOUNT=" + columns[4] + " " + columns[5]);
-+      }
-+    }
-+    System.out.println("BEFORE_SOCKET");
-+    for (int iteration = 0; iteration < 3; iteration++) {
-+      File file = File.createTempFile("case170-", ".sock", new File(System.getProperty("user.dir")));
-+      if (!file.delete()) {
-+        throw new AssertionError("Could not prepare socket pathname");
-+      }
-+      AFUNIXSocketAddress address = AFUNIXSocketAddress.of(file);
-+      try (AFUNIXServerSocket server = AFUNIXServerSocket.bindOn(address)) {
-+        server.setSoTimeout(3000);
-+        try (AFUNIXSocket client = AFUNIXSocket.connectTo(address);
-+             AFUNIXSocket accepted = server.accept()) {
-+          client.setSoTimeout(3000);
-+          accepted.setSoTimeout(3000);
-+          int value = 0x17014000 + iteration;
-+          new DataOutputStream(client.getOutputStream()).writeInt(value);
-+          if (new DataInputStream(accepted.getInputStream()).readInt() != value) {
-+            throw new AssertionError("Request payload mismatch");
-+          }
-+          new DataOutputStream(accepted.getOutputStream()).writeInt(~value);
-+          if (new DataInputStream(client.getInputStream()).readInt() != ~value) {
-+            throw new AssertionError("Response payload mismatch");
-+          }
-+        }
-+      } finally {
-+        if (file.exists() && !file.delete()) {
-+          throw new AssertionError("Socket cleanup failed");
++        if (originalUserHome == null) {
++          System.clearProperty("user.home");
++        } else {
++          System.setProperty("user.home", originalUserHome);
 +        }
 +      }
-+      System.out.println("ROUNDTRIP_OK=" + iteration);
++    } finally {
++      Files.deleteIfExists(invalidLibrary.toPath());
 +    }
-+    Set<String> mapped = new LinkedHashSet<String>();
-+    for (String line : Files.readAllLines(Paths.get("/proc/self/maps"), StandardCharsets.UTF_8)) {
-+      if (line.contains("junixsocket-native") && line.contains(".so")) {
-+        String[] columns = line.split("\\s+", 6);
-+        mapped.add(columns[5]);
-+      }
++  }
++
++  private static Object newClasspathLibraryCandidate(URL library)
++      throws ReflectiveOperationException {
++    Class<?> candidateClass = Class.forName(
++        NativeLibraryLoader.class.getName() + "$ClasspathLibraryCandidate");
++    Constructor<?> constructor = candidateClass.getDeclaredConstructor(String.class, String.class,
++        String.class, URL.class);
++    constructor.setAccessible(true);
++    return constructor.newInstance("junixsocket-test", "junixsocket-test", "/test", library);
++  }
++
++  private static void invokeLoad(Object candidate) throws Throwable {
++    Method load = candidate.getClass().getDeclaredMethod("load");
++    load.setAccessible(true);
++    try {
++      load.invoke(candidate);
++    } catch (InvocationTargetException e) {
++      throw e.getCause();
 +    }
-+    for (String path : mapped) {
-+      System.out.println("NATIVE_MAPPING=" + path);
-+    }
-+    if (mapped.isEmpty()) {
-+      throw new AssertionError("No real native library mapping found");
-+    }
-+    System.out.println("NOEXEC_PROBE_OK");
 +  }
 +}
