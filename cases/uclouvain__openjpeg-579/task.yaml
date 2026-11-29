@@ -1,0 +1,19 @@
+{
+  "instance_id": "uclouvain__openjpeg-579",
+  "repo": "uclouvain/openjpeg",
+  "base_commit": "4f5ec07c315872bdee0885be085ebf57cede2db9",
+  "version": "clb-v1-pilot",
+  "split": "test",
+  "datasets": [
+    "Alex-cpu0814/SWE-bench_CLB"
+  ],
+  "cohort": "java_upstream11",
+  "image": "yutu0814/sweb.eval.x86_64.uclouvain_1776_openjpeg-clb-112:latest",
+  "log_parser": "parse_log_pytest_v2",
+  "eval_type": "pass_and_fail",
+  "previous_instance_id": "uclouvain__openjpeg-clb-112",
+  "upstream_url": "https://github.com/uclouvain/openjpeg/pull/579",
+  "pull_number": 579,
+  "issue_number": 571,
+  "rebuilt_image": "yutu0814/sweb.eval.x86_64.uclouvain_1776_openjpeg-579:latest"
+}
