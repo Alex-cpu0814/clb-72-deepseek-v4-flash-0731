@@ -1,0 +1,18 @@
+{
+  "instance_id": "numpy__numpy-16351",
+  "repo": "numpy/numpy",
+  "base_commit": "fc2518ba6b11fc52b0ff477b9e83576be90562d8",
+  "version": "clb-v1-pilot",
+  "split": "test",
+  "datasets": [
+    "Alex-cpu0814/SWE-bench_CLB"
+  ],
+  "cohort": "python50",
+  "image": "yutu0814/sweb.eval.x86_64.numpy_1776_numpy-clb-007:latest",
+  "log_parser": "parse_log_pytest_v2",
+  "eval_type": "pass_and_fail",
+  "previous_instance_id": "numpy__numpy-clb-007",
+  "upstream_url": "https://github.com/numpy/numpy/pull/16351",
+  "pull_number": 16351,
+  "rebuilt_image": "yutu0814/sweb.eval.x86_64.numpy_1776_numpy-16351:latest"
+}
