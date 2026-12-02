@@ -1,0 +1,10 @@
+{
+  "FAIL_TO_PASS": [
+    "test_get_type (test.event_test.EventModuleTest)",
+    "test_peek_empty (test.event_test.EventModuleTest)"
+  ],
+  "PASS_TO_PASS": [
+    "test_get (test.event_test.EventModuleTest)",
+    "test_peek (test.event_test.EventModuleTest)"
+  ]
+}
