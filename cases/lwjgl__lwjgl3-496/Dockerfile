@@ -111,8 +111,18 @@ CMD ["/bin/bash"]
 COPY <<'TESTNG_SUITE' /opt/clb/lwjgl-config/tests.xml
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
 <suite name="LWJGL LLVM evaluation">
-    <test name="Clang CXString">
+    <test name="Clang CXString and native regressions">
         <classes>
+            <class name="org.lwjgl.system.MemoryUtilTest">
+                <methods>
+                    <include name="testUTF8" />
+                </methods>
+            </class>
+            <class name="org.lwjgl.system.dyncall.DynCallTest">
+                <methods>
+                    <include name="testDynCall" />
+                </methods>
+            </class>
             <class name="org.lwjgl.llvm.CXStringTest">
                 <methods>
                     <include name="testGetCString" />

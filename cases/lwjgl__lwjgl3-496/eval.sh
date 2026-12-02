@@ -5,6 +5,7 @@ git config --global --add safe.directory /testbed
 git status
 git show --no-patch --oneline HEAD
 git -c core.fileMode=false diff 2c8811383487cd827f375abdc534a5d40a174edc
+git checkout 2c8811383487cd827f375abdc534a5d40a174edc -- modules/lwjgl/core/src/test/java/org/lwjgl/system/MemoryUtilTest.java modules/lwjgl/core/src/test/java/org/lwjgl/system/dyncall/DynCallTest.java || exit 2
 git apply -v - <<'CLB_TEST_PATCH' || exit 2
 diff --git a/modules/lwjgl/llvm/src/test/java/org/lwjgl/llvm/CXStringTest.java b/modules/lwjgl/llvm/src/test/java/org/lwjgl/llvm/CXStringTest.java
 new file mode 100644
@@ -54,4 +55,5 @@ CLB_TEST_PATCH
     bash /opt/clb/format-testng-results.sh bin/test/testng-results.xml /opt/clb/lwjgl-config/tests.xml
 ) | cat
 : '>>>>> End Test Output'
+git checkout 2c8811383487cd827f375abdc534a5d40a174edc -- modules/lwjgl/core/src/test/java/org/lwjgl/system/MemoryUtilTest.java modules/lwjgl/core/src/test/java/org/lwjgl/system/dyncall/DynCallTest.java
 rm -f -- modules/lwjgl/llvm/src/test/java/org/lwjgl/llvm/CXStringTest.java

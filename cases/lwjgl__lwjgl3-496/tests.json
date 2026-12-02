@@ -2,5 +2,8 @@
   "FAIL_TO_PASS": [
     "org.lwjgl.llvm.CXStringTest::testGetCString"
   ],
-  "PASS_TO_PASS": []
+  "PASS_TO_PASS": [
+    "org.lwjgl.system.MemoryUtilTest::testUTF8",
+    "org.lwjgl.system.dyncall.DynCallTest::testDynCall"
+  ]
 }
