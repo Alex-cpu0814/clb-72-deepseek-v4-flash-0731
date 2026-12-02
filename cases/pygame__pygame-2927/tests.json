@@ -1,0 +1,10 @@
+{
+  "FAIL_TO_PASS": [
+    "test_rect__draw_line_width (test.draw_test.DrawRectTest)"
+  ],
+  "PASS_TO_PASS": [
+    "test_rect__fill (test.draw_test.DrawRectTest)",
+    "test_rect__one_pixel_lines (test.draw_test.DrawRectTest)",
+    "test_rect__args_without_width (test.draw_test.DrawRectTest)"
+  ]
+}
