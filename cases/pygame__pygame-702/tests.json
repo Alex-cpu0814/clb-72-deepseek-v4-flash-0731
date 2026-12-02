@@ -1,0 +1,10 @@
+{
+  "FAIL_TO_PASS": [
+    "test_issue_565 (test.freetype_test.FreeTypeFontTest)"
+  ],
+  "PASS_TO_PASS": [
+    "test_freetype_Font_size (test.freetype_test.FreeTypeFontTest)",
+    "test_freetype_Font_scalable (test.freetype_test.FreeTypeFontTest)",
+    "test_freetype_Font_fixed_width (test.freetype_test.FreeTypeFontTest)"
+  ]
+}
