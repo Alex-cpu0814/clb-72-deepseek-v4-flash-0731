@@ -1,70 +1,40 @@
-diff --git a/modules/lwjgl/llvm/src/test/java/org/lwjgl/llvm/ClangCStringRegressionTest.java b/modules/lwjgl/llvm/src/test/java/org/lwjgl/llvm/ClangCStringRegressionTest.java
+diff --git a/modules/lwjgl/llvm/src/test/java/org/lwjgl/llvm/CXStringTest.java b/modules/lwjgl/llvm/src/test/java/org/lwjgl/llvm/CXStringTest.java
 new file mode 100644
 --- /dev/null
-+++ b/modules/lwjgl/llvm/src/test/java/org/lwjgl/llvm/ClangCStringRegressionTest.java
-@@ -0,0 +1,59 @@
-+/* Issue-derived protected regression test. */
++++ b/modules/lwjgl/llvm/src/test/java/org/lwjgl/llvm/CXStringTest.java
+@@ -0,0 +1,35 @@
 +package org.lwjgl.llvm;
 +
 +import org.lwjgl.system.MemoryStack;
-+import java.nio.file.Files;
-+import java.nio.file.Path;
++import org.testng.annotations.Test;
 +
-+import static org.lwjgl.llvm.ClangIndex.*;
++import static org.lwjgl.llvm.ClangIndex.CXCursor_FunctionDecl;
++import static org.lwjgl.llvm.ClangIndex.clang_disposeString;
++import static org.lwjgl.llvm.ClangIndex.clang_getCString;
++import static org.lwjgl.llvm.ClangIndex.clang_getCursorKindSpelling;
++import static org.lwjgl.llvm.ClangIndex.nclang_getCString;
 +import static org.lwjgl.system.MemoryStack.stackPush;
-+import static org.lwjgl.system.MemoryUtil.*;
++import static org.lwjgl.system.MemoryUtil.NULL;
++import static org.lwjgl.system.MemoryUtil.memGetAddress;
++import static org.testng.Assert.assertEquals;
++import static org.testng.Assert.assertNotEquals;
 +
-+public final class ClangCStringRegressionTest {
-+    private static final String SOURCE = "/testbed/config/tests/clang_cstring_fixture.c";
++@Test
++public class CXStringTest {
 +
-+    public static void main(String[] args) {
-+        if (args.length != 1 || !("direct".equals(args[0]) || "binding".equals(args[0]))) {
-+            System.err.println("Usage: ClangCStringRegressionTest direct|binding");
-+            System.exit(2);
-+        }
-+        try {
-+            if (!Files.isRegularFile(Path.of(SOURCE))) {
-+                throw new IllegalStateException("Missing source fixture: " + SOURCE);
-+            }
-+            long index = clang_createIndex(false, false);
-+            if (index == NULL) {
-+                throw new IllegalStateException("clang_createIndex returned NULL");
-+            }
-+            long tu = NULL;
-+            try (MemoryStack stack = stackPush()) {
-+                tu = clang_parseTranslationUnit(index, SOURCE, null, null, 0);
-+                if (tu == NULL) {
-+                    throw new IllegalStateException("clang_parseTranslationUnit returned NULL");
-+                }
-+                CXString spelling = clang_getTranslationUnitSpelling(tu, CXString.callocStack(stack));
-+                String direct = memUTF8Safe(memGetAddress(spelling.address()));
-+                if (!SOURCE.equals(direct)) {
-+                    throw new IllegalStateException("CXString precondition failed: " + direct);
-+                }
-+                String actual = "direct".equals(args[0]) ? direct : clang_getCString(spelling);
-+                System.out.println("test=" + args[0] + " expected=" + SOURCE + " actual=" + actual);
-+                if (!SOURCE.equals(actual)) {
-+                    System.err.println("[FAIL] String mismatch");
-+                    System.exit(1);
-+                }
-+                System.out.println("[PASS] " + args[0]);
-+                // clang_disposeString is also affected in Base. One string is reclaimed at process exit.
++    public void testGetCString() {
++        try (MemoryStack stack = stackPush()) {
++            CXString string = CXString.callocStack(stack);
++            try {
++                clang_getCursorKindSpelling(CXCursor_FunctionDecl, string);
++
++                long expected = memGetAddress(string.address() + CXString.DATA);
++                assertNotEquals(expected, NULL);
++                assertEquals(nclang_getCString(string.address()), expected);
++                assertEquals(clang_getCString(string), "FunctionDecl");
 +            } finally {
-+                if (tu != NULL) {
-+                    clang_disposeTranslationUnit(tu);
-+                }
-+                clang_disposeIndex(index);
++                clang_disposeString(string);
 +            }
-+        } catch (Throwable error) {
-+            System.err.println("[ERROR] Setup or runtime failure");
-+            error.printStackTrace();
-+            System.exit(2);
 +        }
 +    }
 +}
-diff --git a/config/tests/clang_cstring_fixture.c b/config/tests/clang_cstring_fixture.c
-new file mode 100644
---- /dev/null
-+++ b/config/tests/clang_cstring_fixture.c
-@@ -0,0 +1 @@
-+int main(void) { return 0; }

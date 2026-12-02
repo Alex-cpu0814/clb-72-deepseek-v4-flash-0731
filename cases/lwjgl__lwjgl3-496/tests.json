@@ -1,0 +1,6 @@
+{
+  "FAIL_TO_PASS": [
+    "org.lwjgl.llvm.CXStringTest::testGetCString"
+  ],
+  "PASS_TO_PASS": []
+}
