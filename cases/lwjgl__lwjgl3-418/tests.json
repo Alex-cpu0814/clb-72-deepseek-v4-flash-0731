@@ -1,0 +1,9 @@
+{
+  "FAIL_TO_PASS": [
+    "org.lwjgl.openvr.VRCompositorTest::testWaitGetPosesWithoutGamePoseArray"
+  ],
+  "PASS_TO_PASS": [
+    "org.lwjgl.system.MemoryUtilTest::testAddress",
+    "org.lwjgl.system.dyncall.DynCallTest::testDynCall"
+  ]
+}
