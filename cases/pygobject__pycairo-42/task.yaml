@@ -1,0 +1,19 @@
+{
+  "instance_id": "pygobject__pycairo-42",
+  "repo": "pygobject/pycairo",
+  "base_commit": "cd6b840aeab1515343a71a997b0a2ce48fce6d82",
+  "version": "clb-v1-pilot",
+  "split": "test",
+  "datasets": [
+    "Alex-cpu0814/SWE-bench_CLB"
+  ],
+  "cohort": "python50",
+  "image": "yutu0814/sweb.eval.x86_64.pygobject_1776_pycairo-clb-142:latest",
+  "log_parser": "parse_log_pytest_v2",
+  "eval_type": "pass_and_fail",
+  "previous_instance_id": "pygobject__pycairo-clb-142",
+  "upstream_url": "https://github.com/pygobject/pycairo/pull/42",
+  "pull_number": 42,
+  "issue_number": 41,
+  "rebuilt_image": "yutu0814/sweb.eval.x86_64.pygobject_1776_pycairo-42:latest"
+}
