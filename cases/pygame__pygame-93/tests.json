@@ -1,0 +1,10 @@
+{
+  "FAIL_TO_PASS": [
+    "test_blit_blend_big_rect (test.surface_test.SurfaceBlendTest)"
+  ],
+  "PASS_TO_PASS": [
+    "test_copy (test.surface_test.SurfaceTypeTest)",
+    "test_get_bytesize (test.surface_test.SurfaceTypeTest)",
+    "test_get_rect (test.surface_test.SurfaceTypeTest)"
+  ]
+}
