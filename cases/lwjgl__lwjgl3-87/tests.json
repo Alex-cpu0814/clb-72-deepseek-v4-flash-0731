@@ -1,0 +1,10 @@
+{
+  "FAIL_TO_PASS": [
+    "org.lwjgl.system.DebugAllocatorTest::testFreeNull",
+    "org.lwjgl.system.DebugAllocatorTest::testAlignedFreeNull"
+  ],
+  "PASS_TO_PASS": [
+    "org.lwjgl.system.MemoryUtilTest::testAddress",
+    "org.lwjgl.system.APIBufferTest::testAlignment"
+  ]
+}
