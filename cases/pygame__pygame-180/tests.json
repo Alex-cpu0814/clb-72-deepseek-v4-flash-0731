@@ -1,0 +1,10 @@
+{
+  "FAIL_TO_PASS": [
+    "test_get_bounding_rect (test.surface_test.SurfaceTypeTest)"
+  ],
+  "PASS_TO_PASS": [
+    "test_copy (test.surface_test.SurfaceTypeTest)",
+    "test_get_bytesize (test.surface_test.SurfaceTypeTest)",
+    "test_get_rect (test.surface_test.SurfaceTypeTest)"
+  ]
+}
