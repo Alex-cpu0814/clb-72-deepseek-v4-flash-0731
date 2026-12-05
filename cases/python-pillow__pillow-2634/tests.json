@@ -1,0 +1,10 @@
+{
+  "FAIL_TO_PASS": [
+    "TestDefaultFontLeak.test_leak"
+  ],
+  "PASS_TO_PASS": [
+    "TestImageFont.test_default_font",
+    "TestFilePng.test_sanity",
+    "TestTTypeFontLeak.test_leak"
+  ]
+}

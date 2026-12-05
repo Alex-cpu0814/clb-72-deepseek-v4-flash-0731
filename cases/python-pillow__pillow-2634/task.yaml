@@ -1,0 +1,18 @@
+{
+  "instance_id": "python-pillow__pillow-2634",
+  "repo": "python-pillow/Pillow",
+  "base_commit": "3fb62360e61949a2405db0771ad89f1c9a2b25e4",
+  "version": "clb-v1-pilot",
+  "split": "test",
+  "datasets": [
+    "Alex-cpu0814/SWE-bench_CLB"
+  ],
+  "cohort": "python50",
+  "image": "yutu0814/sweb.eval.x86_64.python-pillow_1776_pillow-clb-066:latest",
+  "log_parser": "parse_log_django",
+  "eval_type": "pass_and_fail",
+  "previous_instance_id": "python-pillow__pillow-clb-066",
+  "upstream_url": "https://github.com/python-pillow/Pillow/pull/2634",
+  "pull_number": 2634,
+  "rebuilt_image": "yutu0814/sweb.eval.x86_64.python-pillow_1776_pillow-2634:latest"
+}
