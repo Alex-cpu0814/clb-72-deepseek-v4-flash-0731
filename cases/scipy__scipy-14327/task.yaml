@@ -1,0 +1,18 @@
+{
+  "instance_id": "scipy__scipy-14327",
+  "repo": "scipy/scipy",
+  "base_commit": "018986cb0260881827c6ef33cd2d804f54e39c85",
+  "version": "clb-v1-pilot",
+  "split": "test",
+  "datasets": [
+    "Alex-cpu0814/SWE-bench_CLB"
+  ],
+  "cohort": "python50",
+  "image": "yutu0814/sweb.eval.x86_64.scipy_1776_scipy-clb-048:latest",
+  "log_parser": "parse_log_pytest_v2",
+  "eval_type": "pass_and_fail",
+  "previous_instance_id": "scipy__scipy-clb-048",
+  "upstream_url": "https://github.com/scipy/scipy/pull/14327",
+  "pull_number": 14327,
+  "rebuilt_image": "yutu0814/sweb.eval.x86_64.scipy_1776_scipy-14327:latest"
+}
