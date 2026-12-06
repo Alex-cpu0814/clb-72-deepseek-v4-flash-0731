@@ -8,8 +8,8 @@
     "Alex-cpu0814/SWE-bench_CLB"
   ],
   "cohort": "java_author11",
-  "image": "yutu0814/sweb.eval.x86_64.ninia_1776_jep-clb-093:latest",
-  "log_parser": "parse_log_pytest_v2",
+  "image": "yutu0814/sweb.eval.x86_64.ninia_1776_jep-79:latest",
+  "log_parser": "parse_log_django",
   "eval_type": "pass_and_fail",
   "previous_instance_id": "ninia__jep-clb-093",
   "upstream_url": "https://github.com/ninia/jep/issues/79",
