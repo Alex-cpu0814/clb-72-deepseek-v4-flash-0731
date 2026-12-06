@@ -1,0 +1,18 @@
+{
+  "instance_id": "scipy__scipy-1269",
+  "repo": "scipy/scipy",
+  "base_commit": "bf05e8d3412e2d96ab6735b6935e2a65f2620c30",
+  "version": "clb-v1-pilot",
+  "split": "test",
+  "datasets": [
+    "Alex-cpu0814/SWE-bench_CLB"
+  ],
+  "cohort": "python50",
+  "image": "yutu0814/sweb.eval.x86_64.scipy_1776_scipy-clb-037:latest",
+  "log_parser": "parse_log_pytest_v2",
+  "eval_type": "pass_and_fail",
+  "previous_instance_id": "scipy__scipy-clb-037",
+  "upstream_url": "https://github.com/scipy/scipy/issues/1269",
+  "issue_number": 1269,
+  "rebuilt_image": "yutu0814/sweb.eval.x86_64.scipy_1776_scipy-1269:latest"
+}
