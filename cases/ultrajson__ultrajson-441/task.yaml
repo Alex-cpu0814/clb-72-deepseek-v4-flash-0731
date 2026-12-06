@@ -1,0 +1,18 @@
+{
+  "instance_id": "ultrajson__ultrajson-441",
+  "repo": "ultrajson/ultrajson",
+  "base_commit": "f26f9679f1b9d7fa2d0488e1e7b1256d9391a85f",
+  "version": "clb-v1-pilot",
+  "split": "test",
+  "datasets": [
+    "Alex-cpu0814/SWE-bench_CLB"
+  ],
+  "cohort": "python50",
+  "image": "yutu0814/sweb.eval.x86_64.ultrajson_1776_ultrajson-clb-071:latest",
+  "log_parser": "parse_log_pytest_v2",
+  "eval_type": "pass_and_fail",
+  "previous_instance_id": "ultrajson__ultrajson-clb-071",
+  "upstream_url": "https://github.com/ultrajson/ultrajson/pull/441",
+  "pull_number": 441,
+  "rebuilt_image": "yutu0814/sweb.eval.x86_64.ultrajson_1776_ultrajson-441:latest"
+}
