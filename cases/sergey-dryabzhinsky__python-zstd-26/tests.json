@@ -1,0 +1,11 @@
+{
+  "FAIL_TO_PASS": [
+    "test_compression_negative_level_notdefault (tests.test_compress.TestZSTD)"
+  ],
+  "PASS_TO_PASS": [
+    "test_compression_default_level (tests.test_compress.TestZSTD)",
+    "test_compression_default_level_zero (tests.test_compress.TestZSTD)",
+    "test_compression_default_level_default (tests.test_compress.TestZSTD)",
+    "test_compression_negative_level (tests.test_compress.TestZSTD)"
+  ]
+}

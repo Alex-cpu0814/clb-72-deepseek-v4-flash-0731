@@ -1,0 +1,17 @@
+{
+  "instance_id": "sergey-dryabzhinsky__python-zstd-26",
+  "repo": "sergey-dryabzhinsky/python-zstd",
+  "base_commit": "5af438e6ad8e91615aac05c0ad5affc6d7161b2f",
+  "version": "clb-v1-pilot",
+  "split": "test",
+  "datasets": [
+    "Alex-cpu0814/SWE-bench_CLB"
+  ],
+  "cohort": "python50",
+  "image": "yutu0814/sweb.eval.x86_64.sergey-dryabzhinsky_1776_python-zstd-26:latest",
+  "log_parser": "parse_log_django",
+  "eval_type": "pass_and_fail",
+  "upstream_url": "https://github.com/sergey-dryabzhinsky/python-zstd/pull/26",
+  "pull_number": 26,
+  "rebuilt_image": "yutu0814/sweb.eval.x86_64.sergey-dryabzhinsky_1776_python-zstd-26:latest"
+}

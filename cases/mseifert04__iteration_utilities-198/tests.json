@@ -1,0 +1,32 @@
+{
+  "FAIL_TO_PASS": [
+    "tests/test_accumulate.py::test_accumulate_lengthhint_failure1",
+    "tests/test_accumulate.py::test_accumulate_lengthhint_failure2",
+    "tests/test_clamp.py::test_clamp_lengthhint_failure1",
+    "tests/test_clamp.py::test_clamp_lengthhint_failure2",
+    "tests/test_grouper.py::test_grouper_lengthhint_failure1",
+    "tests/test_grouper.py::test_grouper_lengthhint_failure2",
+    "tests/test_intersperse.py::test_intersperse_lengthhint_failure1",
+    "tests/test_intersperse.py::test_intersperse_lengthhint_failure2",
+    "tests/test_intersperse.py::test_intersperse_lengthhint_failure3",
+    "tests/test_merge.py::test_merge_lengthhint_failure1",
+    "tests/test_merge.py::test_merge_lengthhint_failure2",
+    "tests/test_merge.py::test_merge_lengthhint_failure3",
+    "tests/test_merge.py::test_merge_lengthhint_failure4",
+    "tests/test_merge.py::test_merge_lengthhint_failure5",
+    "tests/test_replicate.py::test_replicate_failure_lengthhint3",
+    "tests/test_replicate.py::test_replicate_failure_lengthhint4",
+    "tests/test_roundrobin.py::test_roundrobin_failure_lengthhint1",
+    "tests/test_roundrobin.py::test_roundrobin_failure_lengthhint2",
+    "tests/test_roundrobin.py::test_roundrobin_failure_lengthhint3",
+    "tests/test_sideeffects.py::test_sideeffects_failure_lengthhint1",
+    "tests/test_sideeffects.py::test_sideeffects_failure_lengthhint2",
+    "tests/test_successive.py::test_successive_failure_lengthhint1",
+    "tests/test_successive.py::test_successive_failure_lengthhint2"
+  ],
+  "PASS_TO_PASS": [
+    "tests/test_accumulate.py::test_accumulate_empty1",
+    "tests/test_accumulate.py::test_accumulate_normal1",
+    "tests/test_accumulate.py::test_accumulate_normal2"
+  ]
+}

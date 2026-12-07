@@ -1,0 +1,11 @@
+{
+  "FAIL_TO_PASS": [
+    "tests/test_itemidxkey.py::test_itemidxkey_repr2",
+    "tests/test_seen.py::test_seen_repr1"
+  ],
+  "PASS_TO_PASS": [
+    "tests/test_itemidxkey.py::test_itemidxkey_repr1",
+    "tests/test_itemidxkey.py::test_itemidxkey_failure1",
+    "tests/test_itemidxkey.py::test_itemidxkey_failure2"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "FAIL_TO_PASS": [
+    "test_compression_multiple_blocks (tests.test_compress.TestZstdCompress)"
+  ],
+  "PASS_TO_PASS": [
+    "test_compression_empty_string (tests.test_compress.TestZstdCompress)",
+    "test_compression_level20 (tests.test_compress.TestZstdCompress)",
+    "test_compression_default_level (tests.test_compress.TestZstdCompress)"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "FAIL_TO_PASS": [
+    "tests/test_deepflatten.py::test_deepflatten_failure9",
+    "tests/test_deepflatten.py::test_deepflatten_failure10"
+  ],
+  "PASS_TO_PASS": [
+    "tests/test_deepflatten.py::test_deepflatten_empty1",
+    "tests/test_deepflatten.py::test_deepflatten_attributes1",
+    "tests/test_deepflatten.py::test_deepflatten_normal1"
+  ]
+}

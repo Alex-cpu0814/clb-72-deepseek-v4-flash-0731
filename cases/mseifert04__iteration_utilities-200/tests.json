@@ -1,0 +1,16 @@
+{
+  "FAIL_TO_PASS": [
+    "tests/test_allisinstance.py::test_allisinstance_failure5",
+    "tests/test_anyisinstance.py::test_anyisinstance_failure5",
+    "tests/test_groupedby.py::test_groupedby_failure10",
+    "tests/test_grouper.py::test_grouper_failure7",
+    "tests/test_nth.py::test_nth_failure15",
+    "tests/test_partition.py::test_partition_failure8",
+    "tests/test_starfilter.py::test_starfilter_failure10"
+  ],
+  "PASS_TO_PASS": [
+    "tests/test_alldistinct.py::test_alldistinct_empty1",
+    "tests/test_alldistinct.py::test_alldistinct_normal1",
+    "tests/test_alldistinct.py::test_alldistinct_normal2"
+  ]
+}
