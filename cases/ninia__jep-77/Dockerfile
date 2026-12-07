@@ -3,7 +3,14 @@ FROM docker.io/library/eclipse-temurin:8-jdk-jammy@sha256:d57e5d0e3e5dd4cabb74fe
 ARG DEBIAN_FRONTEND=noninteractive
 ENV TZ=Etc/UTC
 
-RUN apt update && apt install -y \
+RUN printf '%s\n' \
+    'Acquire::Retries "5";' \
+    'APT::Install-Recommends "false";' \
+    > /etc/apt/apt.conf.d/99-clb-downloads \
+    && sed -i 's|http://|https://|g' /etc/apt/sources.list
+
+RUN apt update && for attempt in 1 2 3 4; do \
+    apt install -y \
     wget \
     git \
     ca-certificates \
@@ -24,7 +31,9 @@ RUN apt update && apt install -y \
     libsqlite3-dev \
     libssl-dev \
     tk-dev \
-    uuid-dev \
+    uuid-dev && break; \
+    test "$attempt" -lt 4 || exit 1; \
+    done \
     && rm -rf /var/lib/apt/lists/*
 
 ENV PATH=/opt/python-3.5.3/bin:/opt/java/openjdk/bin:${PATH}

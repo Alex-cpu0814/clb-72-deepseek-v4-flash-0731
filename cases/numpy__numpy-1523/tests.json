@@ -1,0 +1,9 @@
+{
+  "FAIL_TO_PASS": [
+    "test_broadcast1 (test_multiarray.TestChoose)",
+    "test_broadcast2 (test_multiarray.TestChoose)"
+  ],
+  "PASS_TO_PASS": [
+    "test_basic (test_multiarray.TestChoose)"
+  ]
+}
