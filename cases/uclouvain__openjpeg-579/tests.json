@@ -1,9 +1,0 @@
-{
-  "FAIL_TO_PASS": [
-    "NR-ENC-issue571.tif-105-lossless-compare"
-  ],
-  "PASS_TO_PASS": [
-    "NR-ENC-issue571.tif-105-encode",
-    "NR-ENC-issue571.tif-105-lossless-decode"
-  ]
-}
