@@ -166,10 +166,15 @@ index 00000000..70933923
 EOF_114329324912
 python setup.py build_ext --inplace --force || exit 2
 : '>>>>> Start Test Output'
-(python -m unittest -v Tests.test_imagefont.TestImageFont.test_default_font 2>&1 &&
-    python -m unittest -v Tests.test_file_png.TestFilePng.test_sanity 2>&1 &&
-    python -m unittest -v Tests.test_font_leaks.TestTTypeFontLeak.test_leak 2>&1 &&
-    python -m unittest -v Tests.test_font_leaks.TestDefaultFontLeak.test_leak 2>&1) | cat
+(rc=0
+for t in \
+    Tests.test_imagefont.TestImageFont.test_default_font \
+    Tests.test_file_png.TestFilePng.test_sanity \
+    Tests.test_font_leaks.TestTTypeFontLeak.test_leak \
+    Tests.test_font_leaks.TestDefaultFontLeak.test_leak; do
+    python -m unittest -v "$t" 2>&1 || rc=$?
+done
+exit "$rc" ) | cat
 : '>>>>> End Test Output'
 git checkout 3fb62360e61949a2405db0771ad89f1c9a2b25e4 -- Tests/helper.py Tests/test_file_png.py
 rm -f -- Tests/test_font_leaks.py
