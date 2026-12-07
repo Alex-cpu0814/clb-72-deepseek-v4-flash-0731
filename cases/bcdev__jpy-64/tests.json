@@ -1,0 +1,8 @@
+{
+  "FAIL_TO_PASS": [
+    "src/test/python/jpy_typeres_test.py::TestTypeResolution::test_ThatInterfaceTypesIncludeMethodsOfExtendedTypes"
+  ],
+  "PASS_TO_PASS": [
+    "src/test/python/jpy_typeres_test.py::TestTypeResolution::test_ThatTypeIsResolvedLate"
+  ]
+}
