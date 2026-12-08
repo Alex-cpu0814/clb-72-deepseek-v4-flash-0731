@@ -1,18 +1,10 @@
-{
-  "instance_id": "pygame__pygame-804",
-  "repo": "pygame/pygame",
-  "base_commit": "8a63c06f2e082b8c7e3c0fce035a0a7e4ca55d85",
-  "version": "clb-v1-pilot",
-  "split": "test",
-  "datasets": [
-    "Alex-cpu0814/SWE-bench_CLB"
-  ],
-  "cohort": "python50",
-  "image": "yutu0814/sweb.eval.x86_64.pygame_1776_pygame-clb-082:latest",
-  "log_parser": "parse_log_django",
-  "eval_type": "pass_and_fail",
-  "previous_instance_id": "pygame__pygame-clb-082",
-  "upstream_url": "https://github.com/pygame/pygame/pull/804",
-  "pull_number": 804,
-  "rebuilt_image": "yutu0814/sweb.eval.x86_64.pygame_1776_pygame-804:latest"
-}
+base_commit: 8a63c06f2e082b8c7e3c0fce035a0a7e4ca55d85
+datasets:
+- Alex-cpu0814/SWE-bench_CLB
+eval_type: pass_and_fail
+image: yutu0814/sweb.eval.x86_64.pygame_1776_pygame-804:latest
+instance_id: pygame__pygame-804
+log_parser: parse_log_django
+repo: pygame/pygame
+split: test
+version: clb-v1-pilot

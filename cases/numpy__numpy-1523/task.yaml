@@ -1,18 +1,10 @@
-{
-  "instance_id": "numpy__numpy-1523",
-  "repo": "numpy/numpy",
-  "base_commit": "b65b21c397381351965bf3f590054d2bccdd03d2",
-  "version": "clb-v1-pilot",
-  "split": "test",
-  "datasets": [
-    "Alex-cpu0814/SWE-bench_CLB"
-  ],
-  "cohort": "python50",
-  "image": "yutu0814/sweb.eval.x86_64.numpy_1776_numpy-clb-031:latest",
-  "log_parser": "parse_log_django",
-  "eval_type": "pass_and_fail",
-  "previous_instance_id": "numpy__numpy-clb-031",
-  "upstream_url": "https://github.com/numpy/numpy/issues/1523",
-  "issue_number": 1523,
-  "rebuilt_image": "yutu0814/sweb.eval.x86_64.numpy_1776_numpy-1523:latest"
-}
+base_commit: b65b21c397381351965bf3f590054d2bccdd03d2
+datasets:
+- Alex-cpu0814/SWE-bench_CLB
+eval_type: pass_and_fail
+image: yutu0814/sweb.eval.x86_64.numpy_1776_numpy-1523:latest
+instance_id: numpy__numpy-1523
+log_parser: parse_log_django
+repo: numpy/numpy
+split: test
+version: clb-v1-pilot

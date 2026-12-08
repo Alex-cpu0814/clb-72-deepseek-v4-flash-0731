@@ -1,18 +1,10 @@
-{
-  "instance_id": "ultrajson__ultrajson-426",
-  "repo": "ultrajson/ultrajson",
-  "base_commit": "9c589d1cb5dc81552aa8ee72694cb830bed099c6",
-  "version": "clb-v1-pilot",
-  "split": "test",
-  "datasets": [
-    "Alex-cpu0814/SWE-bench_CLB"
-  ],
-  "cohort": "python50",
-  "image": "yutu0814/sweb.eval.x86_64.ultrajson_1776_ultrajson-clb-070:latest",
-  "log_parser": "parse_log_pytest_v2",
-  "eval_type": "pass_and_fail",
-  "previous_instance_id": "ultrajson__ultrajson-clb-070",
-  "upstream_url": "https://github.com/ultrajson/ultrajson/pull/426",
-  "pull_number": 426,
-  "rebuilt_image": "yutu0814/sweb.eval.x86_64.ultrajson_1776_ultrajson-426:latest"
-}
+base_commit: 9c589d1cb5dc81552aa8ee72694cb830bed099c6
+datasets:
+- Alex-cpu0814/SWE-bench_CLB
+eval_type: pass_and_fail
+image: yutu0814/sweb.eval.x86_64.ultrajson_1776_ultrajson-426:latest
+instance_id: ultrajson__ultrajson-426
+log_parser: parse_log_pytest_v2
+repo: ultrajson/ultrajson
+split: test
+version: clb-v1-pilot

@@ -1,19 +1,10 @@
-{
-  "instance_id": "tskit-dev__tskit-637",
-  "repo": "tskit-dev/tskit",
-  "base_commit": "eb8b4aebe42f39f7e536a603e8cd25d9cf104e22",
-  "version": "clb-v1-pilot",
-  "split": "test",
-  "datasets": [
-    "Alex-cpu0814/SWE-bench_CLB"
-  ],
-  "cohort": "python50",
-  "image": "yutu0814/sweb.eval.x86_64.tskit-dev_1776_tskit-clb-046:latest",
-  "log_parser": "parse_log_pytest_v2",
-  "eval_type": "pass_and_fail",
-  "previous_instance_id": "tskit-dev__tskit-clb-046",
-  "upstream_url": "https://github.com/tskit-dev/tskit/pull/637",
-  "pull_number": 637,
-  "issue_number": 453,
-  "rebuilt_image": "yutu0814/sweb.eval.x86_64.tskit-dev_1776_tskit-637:latest"
-}
+base_commit: eb8b4aebe42f39f7e536a603e8cd25d9cf104e22
+datasets:
+- Alex-cpu0814/SWE-bench_CLB
+eval_type: pass_and_fail
+image: yutu0814/sweb.eval.x86_64.tskit-dev_1776_tskit-637:latest
+instance_id: tskit-dev__tskit-637
+log_parser: parse_log_pytest_v2
+repo: tskit-dev/tskit
+split: test
+version: clb-v1-pilot

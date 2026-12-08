@@ -1,18 +1,10 @@
-{
-  "instance_id": "lwjgl__lwjgl3-409",
-  "repo": "LWJGL/lwjgl3",
-  "base_commit": "427e278dc2402aca025cacd58a80eb4eaa8c4832",
-  "version": "clb-v1-pilot",
-  "split": "test",
-  "datasets": [
-    "Alex-cpu0814/SWE-bench_CLB"
-  ],
-  "cohort": "java_upstream11",
-  "image": "yutu0814/sweb.eval.x86_64.lwjgl_1776_lwjgl3-clb-069:latest",
-  "log_parser": "parse_log_pytest_v2",
-  "eval_type": "pass_and_fail",
-  "previous_instance_id": "lwjgl__lwjgl3-clb-069",
-  "upstream_url": "https://github.com/LWJGL/lwjgl3/issues/409",
-  "issue_number": 409,
-  "rebuilt_image": "yutu0814/sweb.eval.x86_64.lwjgl_1776_lwjgl3-409:latest"
-}
+base_commit: 427e278dc2402aca025cacd58a80eb4eaa8c4832
+datasets:
+- Alex-cpu0814/SWE-bench_CLB
+eval_type: pass_and_fail
+image: yutu0814/sweb.eval.x86_64.lwjgl_1776_lwjgl3-409:latest
+instance_id: lwjgl__lwjgl3-409
+log_parser: parse_log_pytest_v2
+repo: LWJGL/lwjgl3
+split: test
+version: clb-v1-pilot

@@ -1,18 +1,10 @@
-{
-  "instance_id": "ninia__jep-77",
-  "repo": "ninia/jep",
-  "base_commit": "d14567567ac1281e978790b9170c981113de282f",
-  "version": "clb-v1-pilot",
-  "split": "test",
-  "datasets": [
-    "Alex-cpu0814/SWE-bench_CLB"
-  ],
-  "cohort": "java_upstream11",
-  "image": "yutu0814/sweb.eval.x86_64.ninia_1776_jep-clb-092:latest",
-  "log_parser": "parse_log_django",
-  "eval_type": "pass_and_fail",
-  "previous_instance_id": "ninia__jep-clb-092",
-  "upstream_url": "https://github.com/ninia/jep/issues/77",
-  "issue_number": 77,
-  "rebuilt_image": "yutu0814/sweb.eval.x86_64.ninia_1776_jep-77:latest"
-}
+base_commit: d14567567ac1281e978790b9170c981113de282f
+datasets:
+- Alex-cpu0814/SWE-bench_CLB
+eval_type: pass_and_fail
+image: yutu0814/sweb.eval.x86_64.ninia_1776_jep-77:latest
+instance_id: ninia__jep-77
+log_parser: parse_log_django
+repo: ninia/jep
+split: test
+version: clb-v1-pilot

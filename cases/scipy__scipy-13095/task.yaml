@@ -1,18 +1,10 @@
-{
-  "instance_id": "scipy__scipy-13095",
-  "repo": "scipy/scipy",
-  "base_commit": "ff177d92b79167eb5de593c9de41d3ceb97ab189",
-  "version": "clb-v1-pilot",
-  "split": "test",
-  "datasets": [
-    "Alex-cpu0814/SWE-bench_CLB"
-  ],
-  "cohort": "python50",
-  "image": "yutu0814/sweb.eval.x86_64.scipy_1776_scipy-clb-002:latest",
-  "log_parser": "parse_log_pytest_v2",
-  "eval_type": "pass_and_fail",
-  "previous_instance_id": "scipy__scipy-clb-002",
-  "upstream_url": "https://github.com/scipy/scipy/pull/13095",
-  "pull_number": 13095,
-  "rebuilt_image": "yutu0814/sweb.eval.x86_64.scipy_1776_scipy-13095:latest"
-}
+base_commit: ff177d92b79167eb5de593c9de41d3ceb97ab189
+datasets:
+- Alex-cpu0814/SWE-bench_CLB
+eval_type: pass_and_fail
+image: yutu0814/sweb.eval.x86_64.scipy_1776_scipy-13095:latest
+instance_id: scipy__scipy-13095
+log_parser: parse_log_pytest_v2
+repo: scipy/scipy
+split: test
+version: clb-v1-pilot

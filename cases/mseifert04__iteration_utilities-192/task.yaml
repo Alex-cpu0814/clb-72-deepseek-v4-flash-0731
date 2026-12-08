@@ -1,17 +1,10 @@
-{
-  "instance_id": "mseifert04__iteration_utilities-192",
-  "repo": "MSeifert04/iteration_utilities",
-  "base_commit": "479d40e12706983a298386df09d9e2a95e04e158",
-  "version": "clb-v1-pilot",
-  "split": "test",
-  "datasets": [
-    "Alex-cpu0814/SWE-bench_CLB"
-  ],
-  "cohort": "python50",
-  "image": "yutu0814/sweb.eval.x86_64.mseifert04_1776_iteration_utilities-192:latest",
-  "log_parser": "parse_log_pytest_v2",
-  "eval_type": "pass_and_fail",
-  "upstream_url": "https://github.com/MSeifert04/iteration_utilities/pull/192",
-  "pull_number": 192,
-  "rebuilt_image": "yutu0814/sweb.eval.x86_64.mseifert04_1776_iteration_utilities-192:latest"
-}
+base_commit: 479d40e12706983a298386df09d9e2a95e04e158
+datasets:
+- Alex-cpu0814/SWE-bench_CLB
+eval_type: pass_and_fail
+image: yutu0814/sweb.eval.x86_64.mseifert04_1776_iteration_utilities-192:latest
+instance_id: mseifert04__iteration_utilities-192
+log_parser: parse_log_pytest_v2
+repo: MSeifert04/iteration_utilities
+split: test
+version: clb-v1-pilot
